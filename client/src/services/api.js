@@ -30,6 +30,11 @@ const api = {
     return response.json();
   },
 
+  getProductCount: async () => {
+    const response = await fetch(`${API_BASE_URL}/products/count`);
+    return response.json();
+  },
+
   getProduct: async (id) => {
     const response = await fetch(`${API_BASE_URL}/products/${id}`);
     return response.json();

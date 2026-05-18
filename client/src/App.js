@@ -7,6 +7,7 @@ import ShopPage from './pages/ShopPage';
 import CartPage from './pages/CartPage';
 import OrdersPage from './pages/OrdersPage';
 import AdminDashboard from './pages/AdminDashboard';
+import FeedbackWidget from './components/FeedbackWidget';
 import './index.css';
 
 function App() {
@@ -161,6 +162,7 @@ function App() {
           />
           <Route path="/" element={<LandingPage />} />
         </Routes>
+        <FeedbackWidget />
       </div>
     </Router>
   );

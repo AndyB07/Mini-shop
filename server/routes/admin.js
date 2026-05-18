@@ -129,6 +129,42 @@ router.get('/orders', adminMiddleware, async (req, res) => {
   }
 });
 
+// Update order status (admin only)
+router.put('/orders/:id/status', adminMiddleware, async (req, res) => {
+  try {
+    const orderId = parseInt(req.params.id, 10);
+    const { status } = req.body;
+    const allowedStatus = ['pending', 'processing', 'shipped', 'delivered'];
+
+    if (!orderId || isNaN(orderId)) {
+      return res.status(400).json({ message: 'Invalid order ID' });
+    }
+
+    if (!status || !allowedStatus.includes(status)) {
+      return res.status(400).json({ message: 'Invalid order status' });
+    }
+
+    const [existingOrder] = await pool.execute(
+      'SELECT id FROM orders WHERE id = ?',
+      [orderId]
+    );
+
+    if (existingOrder.length === 0) {
+      return res.status(404).json({ message: 'Order not found' });
+    }
+
+    await pool.execute(
+      'UPDATE orders SET status = ? WHERE id = ?',
+      [status, orderId]
+    );
+
+    res.json({ message: 'Order status updated successfully', status, orderId });
+  } catch (error) {
+    console.error('Update order status error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 // Get dashboard stats (admin only)
 router.get('/stats', adminMiddleware, async (req, res) => {
   try {
@@ -146,6 +182,38 @@ router.get('/stats', adminMiddleware, async (req, res) => {
     });
   } catch (error) {
     console.error('Get stats error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Update order status (admin only)
+router.put('/orders/:id/status', adminMiddleware, async (req, res) => {
+  try {
+    const orderId = parseInt(req.params.id, 10);
+    const { status } = req.body;
+    const allowedStatus = ['pending', 'processing', 'shipped', 'delivered'];
+
+    if (!allowedStatus.includes(status)) {
+      return res.status(400).json({ message: 'Invalid order status' });
+    }
+
+    const [existingOrder] = await pool.execute(
+      'SELECT id FROM orders WHERE id = ?',
+      [orderId]
+    );
+
+    if (existingOrder.length === 0) {
+      return res.status(404).json({ message: 'Order not found' });
+    }
+
+    await pool.execute(
+      'UPDATE orders SET status = ? WHERE id = ?',
+      [status, orderId]
+    );
+
+    res.json({ message: 'Order status updated successfully', orderId, status });
+  } catch (error) {
+    console.error('Update order status error:', error);
     res.status(500).json({ message: 'Server error' });
   }
 });

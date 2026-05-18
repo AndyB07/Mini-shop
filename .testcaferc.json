@@ -1,0 +1,24 @@
+# TestCafe Configuration for Mini Shop
+
+module.exports = {
+  // Browser launch arguments
+  browsers: {
+    chrome: {
+      path: 'chrome'
+    },
+    firefox: {
+      path: 'firefox'
+    }
+  },
+
+  // Reporter options
+  reporter: {
+    name: 'spec',
+    output: 'test-results.txt'
+  },
+
+  // Test execution settings
+  pageLoadTimeout: 10000,
+  ajaxRequestTimeout: 10000,
+  speed: 0.5
+}

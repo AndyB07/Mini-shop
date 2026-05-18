@@ -9,12 +9,18 @@ const ShopPage = ({ user, cart, addToCart, getCartCount, onLogout }) => {
   const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState('name');
+  const [productCount, setProductCount] = useState(null);
 
   useEffect(() => {
-    const fetchProducts = async () => {
+    const fetchProductsAndCount = async () => {
       try {
-        const data = await api.getProducts();
-        setProducts(data);
+        const [productsData, countData] = await Promise.all([
+          api.getProducts(),
+          api.getProductCount()
+        ]);
+
+        setProducts(productsData);
+        setProductCount(countData.totalProducts);
       } catch (error) {
         setError('Failed to fetch products');
       } finally {
@@ -22,7 +28,7 @@ const ShopPage = ({ user, cart, addToCart, getCartCount, onLogout }) => {
       }
     };
 
-    fetchProducts();
+    fetchProductsAndCount();
   }, []);
 
   const handleAddToCart = (product) => {
@@ -50,39 +56,47 @@ const ShopPage = ({ user, cart, addToCart, getCartCount, onLogout }) => {
       />
 
       <main className="container mx-auto px-4 py-8">
-        {/* Search and Sort Controls */}
+        {/* Product count and Search/Sort Controls */}
         <div className="bg-white rounded-2xl shadow-soft p-6 mb-8 animate-slide-up">
-          <div className="flex flex-col md:flex-row gap-4 items-center">
-            <div className="flex-1">
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg className="h-5 w-5 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                </div>
-                <input
-                  type="text"
-                  placeholder="Search products..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="input-field pl-10 text-lg"
-                />
-              </div>
+          <div className="flex flex-col xl:flex-row gap-4 items-start xl:items-center justify-between">
+            <div className="space-y-2">
+              <p className="text-sm text-secondary-500">Total products available</p>
+              <h1 className="text-3xl font-bold text-secondary-900">
+                {productCount !== null ? productCount : '...' }
+              </h1>
             </div>
-            <div className="flex items-center gap-3">
-              <label htmlFor="sort" className="text-sm font-medium text-secondary-700 whitespace-nowrap">
-                Sort by:
-              </label>
-              <select
-                id="sort"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-2 rounded-xl border border-neutral-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-all duration-200 outline-none bg-white"
-              >
-                <option value="name">Name</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
-              </select>
+            <div className="flex flex-col md:flex-row gap-4 items-center w-full xl:w-auto">
+              <div className="flex-1 w-full">
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg className="h-5 w-5 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                  </div>
+                  <input
+                    type="text"
+                    placeholder="Search products..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="input-field pl-10 text-lg"
+                  />
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <label htmlFor="sort" className="text-sm font-medium text-secondary-700 whitespace-nowrap">
+                  Sort by:
+                </label>
+                <select
+                  id="sort"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="px-4 py-2 rounded-xl border border-neutral-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-200 transition-all duration-200 outline-none bg-white"
+                >
+                  <option value="name">Name</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                </select>
+              </div>
             </div>
           </div>
         </div>

@@ -1,0 +1,11 @@
+{
+  "name": "Test User",
+  "email": "test@test.com",
+  "password": "password123",
+  "address": "123 Main Street",
+  "city": "Kigali",
+  "zip": "00100",
+  "card": "4242424242424242",
+  "expiry": "12/26",
+  "cvv": "123"
+}

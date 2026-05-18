@@ -142,3 +142,17 @@ npm-debug.log
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Testing - Cypress
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
+# Testing - Puppeteer
+tests/puppeteer/screenshots/
+tests/puppeteer/test-results.txt
+
+# Testing - TestCafe
+test-results.txt
+.cache/
+
